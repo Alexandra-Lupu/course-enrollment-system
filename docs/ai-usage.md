@@ -1,0 +1,27 @@
+# Utilizarea AI
+
+## Instrumente folosite
+- **Claude (Anthropic)** - agent de codare: a propus structura proiectului, codul backend/frontend, testele si documentatia. Fiecare modificare a fost citita, rulata si verificata cu testele automate inainte de a fi pastrata.
+
+Reguli pe care le-am urmat:
+- nu am acceptat cod fara sa rulam testele (`npm test`, `npm run e2e`);
+- am cerut cod cat mai simplu, pe care il putem explica;
+- cand un test a picat, am cautat cauza reala, nu am "reparat" testul.
+
+## Cazuri tehnice 
+
+### Caz 1 - Lupu Alexandra-Elena: blocaj SQLite la 20 de inscrieri simultane
+- **Cerinta:** 20 de cereri simultane pentru ultimul loc, fara supraalocare (pachet CON).
+- **Interventia agentului:** a propus tranzactie `BEGIN IMMEDIATE` + `UPDATE` conditionat pe contorul de locuri + trigger in baza de date.
+- **Inspectie/verificare:** testul `concurrency.test.js` (20 cereri in paralel) a dat erori `SQLITE_BUSY` si s-a blocat.
+- **Defect gasit:** prima corectura propusa de agent (hook `afterConnect` pentru `busy_timeout`) nu functiona: Sequelize nu apeleaza acel hook pentru SQLite. A doua (timeout pe fiecare conexiune) a redus problema, dar testul tot se bloca. Cu jurnalul de interogari am vazut ca tranzactia care avea lacatul astepta 5 s intre doua interogari: celelalte tranzactii ocupau toate cele 4 fire interne ale Node.
+- **Remediere:** coada in proces pentru tranzactiile de scriere (functia `tx` din `enrollmentService.js`) + `busyTimeout` pe fiecare conexiune.
+- **Rezultat:** cele 3 teste de concurenta trec (1 ACTIVE + 19 WAITLISTED, `enrolledCount = 1` in baza de date). Decizia si limitele sunt in ADR 001.
+
+(Un al doilea defect gasit tot in proiect: in modul productie, ruta 404 era inregistrata inaintea fisierelor React, deci pagina principala dadea 404. L-a gasit testul end-to-end; am mutat servirea fisierelor statice in `app.js`, inainte de 404.)
+
+### Caz 2 - [Nume colega 2]
+*De completat de colega, despre partea ei:* cerinta, ce a propus AI-ul, ce a verificat, ce problema/limitare a gasit, cum a rezolvat, rezultatul.
+
+### Caz 3 - [Nume colega 3]
+*De completat de colega, despre partea ei.*
