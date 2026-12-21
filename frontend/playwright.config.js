@@ -1,5 +1,5 @@
 // Configurare test end-to-end (browser real care folosește aplicația ca un utilizator)
-// Prima dată: npx playwright install chromium
+// Necesită o instalare inițială: npx playwright install chromium
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
@@ -7,7 +7,7 @@ export default defineConfig({
   timeout: 30000,
   use: {
     baseURL: 'http://localhost:3100',
-    // dacă ai Chrome instalat și nu vrei să descarci Chromium: PW_CHANNEL=chrome
+    // PW_CHANNEL=chrome folosește Google Chrome instalat, în locul Chromium
     channel: process.env.PW_CHANNEL || undefined
   },
   webServer: {

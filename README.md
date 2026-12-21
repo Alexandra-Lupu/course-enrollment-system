@@ -14,7 +14,7 @@ docs/        cerinte, arhitectura, ADR, testare, capacitate, utilizare AI, pache
 ```
 
 ## Cerinte
-Node.js LTS (20 sau 22) si npm.
+Node.js 22 sau mai nou si npm.
 
 ## Instalare
 ```bash
@@ -22,7 +22,7 @@ cd backend  && npm install && cp .env.example .env     # pe Windows: copy .env.e
 cd ../frontend && npm install
 cd ../load-test && npm install
 ```
-In `backend/.env` schimbati `JWT_SECRET` cu un text lung, aleatoriu.
+In `backend/.env`, valoarea `JWT_SECRET` se inlocuieste cu un text lung, aleatoriu.
 
 ## Date de test (seed)
 ```bash

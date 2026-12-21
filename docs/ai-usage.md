@@ -19,9 +19,3 @@ Reguli pe care le-am urmat:
 - **Rezultat:** cele 3 teste de concurenta trec (1 ACTIVE + 19 WAITLISTED, `enrolledCount = 1` in baza de date). Decizia si limitele sunt in ADR 001.
 
 (Un al doilea defect gasit tot in proiect: in modul productie, ruta 404 era inregistrata inaintea fisierelor React, deci pagina principala dadea 404. L-a gasit testul end-to-end; am mutat servirea fisierelor statice in `app.js`, inainte de 404.)
-
-### Caz 2 - [Nume colega 2]
-*De completat de colega, despre partea ei:* cerinta, ce a propus AI-ul, ce a verificat, ce problema/limitare a gasit, cum a rezolvat, rezultatul.
-
-### Caz 3 - [Nume colega 3]
-*De completat de colega, despre partea ei.*

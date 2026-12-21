@@ -21,7 +21,7 @@ export function createApp() {
   app.use('/api/admin', adminRoutes);
 
   // În modul producție, serverul trimite și interfața React compilată (frontend/dist).
-  // Trebuie pusă ÎNAINTE de ruta 404 (bug găsit de testul end-to-end).
+  // Trebuie înregistrată înaintea rutei 404.
   if (process.env.NODE_ENV === 'production') {
     const dist = path.resolve('../frontend/dist');
     app.use(express.static(dist));

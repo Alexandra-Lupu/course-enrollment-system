@@ -1,4 +1,4 @@
-// Regulile de business pentru înscrieri (partea cea mai importantă a proiectului)
+// Regulile de business pentru înscrieri
 import { Op, Transaction } from 'sequelize';
 import { sequelize } from './db.js';
 import { Course, Enrollment, User } from './models.js';

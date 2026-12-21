@@ -7,8 +7,7 @@ dotenv.config({ quiet: true });
 
 // Sequelize deschide o conexiune SQLite separată pentru FIECARE tranzacție.
 // Implicit, dacă baza e ocupată de altă tranzacție, SQLite dă imediat eroarea SQLITE_BUSY.
-// Aici spunem fiecărei conexiuni noi să AȘTEPTE până la 5 secunde, în loc să dea eroare.
-// (problemă găsită de testul cu 20 de cereri concurente - vezi docs/ai-usage.md)
+// Aici fiecare conexiune nouă este configurată să aștepte până la 5 secunde, în loc să dea eroare.
 class WaitingDatabase extends sqlite3.Database {
   constructor(file, mode, callback) {
     super(file, mode, (err) => {
