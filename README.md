@@ -22,7 +22,18 @@ cd backend  && npm install && cp .env.example .env     # pe Windows: copy .env.e
 cd ../frontend && npm install
 cd ../load-test && npm install
 ```
-In `backend/.env`, valoarea `JWT_SECRET` se inlocuieste cu un text lung, aleatoriu.
+
+## Configurare (`backend/.env`)
+
+| Variabila | Rol | Valoare implicita |
+|-----------|-----|-------------------|
+| `PORT` | portul serverului | `3000` |
+| `DB_FILE` | fisierul bazei de date SQLite | `./data.sqlite` |
+| `JWT_SECRET` | secretul pentru semnarea tokenurilor (text lung, aleatoriu) | - |
+| `CLIENT_ORIGIN` | adresa interfetei, pentru CORS | `http://localhost:5173` |
+| `EMAIL_SERVICE_URL` | serviciul extern de email (gol = dezactivat) | `http://localhost:4001` |
+| `EMAIL_TIMEOUT_MS` | timeout pentru serviciul de email | `2000` |
+| `COURSE_CACHE_TTL_MS` | durata cache-ului pentru lista de cursuri (0 = oprit) | `2000` |
 
 ## Date de test (seed)
 ```bash
