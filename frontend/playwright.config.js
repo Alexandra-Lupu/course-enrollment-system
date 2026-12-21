@@ -1,0 +1,20 @@
+// Configurare test end-to-end (browser real care folosește aplicația ca un utilizator)
+// Prima dată: npx playwright install chromium
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './e2e',
+  timeout: 30000,
+  use: {
+    baseURL: 'http://localhost:3100',
+    // dacă ai Chrome instalat și nu vrei să descarci Chromium: PW_CHANNEL=chrome
+    channel: process.env.PW_CHANNEL || undefined
+  },
+  webServer: {
+    // compilează interfața și pornește serverul în mod producție cu date de test noi
+    command: 'npm run build && cd ../backend && node scripts/e2e-server.js',
+    url: 'http://localhost:3100/api/health',
+    timeout: 120000,
+    reuseExistingServer: false
+  }
+});

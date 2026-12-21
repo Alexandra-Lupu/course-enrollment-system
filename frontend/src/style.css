@@ -1,0 +1,50 @@
+/* Stil simplu și responsiv (se adaptează pe telefon) */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f4f5f7; color: #222; }
+main, section { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.6rem; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 12px 20px; background: #1f3b73; color: white; }
+.topbar nav { display: flex; gap: 12px; flex: 1; }
+.topbar a { color: #cdd8f0; text-decoration: none; }
+.topbar a.active { color: white; font-weight: bold; }
+.topbar .link { color: white; }
+
+.card { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); margin-bottom: 16px; }
+.card h3 { margin: 0 0 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+
+label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+label.inline { flex-direction: row; align-items: center; }
+input, select, button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #bbb; }
+button { background: #1f3b73; color: white; border: none; cursor: pointer; }
+button:disabled { background: #999; cursor: not-allowed; }
+button.link { background: none; color: #1f3b73; text-decoration: underline; padding: 4px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters input[type="text"], .filters input:not([type]) { flex: 1; min-width: 200px; }
+.course-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; align-items: end; }
+.course-form h2 { grid-column: 1 / -1; margin: 0; }
+
+table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 16px; }
+th, td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
+.actions { display: flex; gap: 6px; }
+
+.badge { padding: 2px 8px; border-radius: 10px; font-size: .85rem; }
+.badge.ACTIVE { background: #d6f5dd; color: #1b6b2f; }
+.badge.WAITLISTED { background: #fff1c9; color: #7a5a00; }
+.badge.CANCELLED { background: #eee; color: #666; }
+
+.error { color: #b00020; }
+.info { background: #e6efff; padding: 8px 12px; border-radius: 6px; }
+.muted { color: #666; font-size: .9rem; }
+.pager { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 16px 0; }
+.center { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.login { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
+
+/* pe ecrane mici, tabelele se pot derula orizontal */
+@media (max-width: 640px) {
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+  .topbar { padding: 10px; }
+  h1 { font-size: 1.3rem; }
+}
