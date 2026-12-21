@@ -1,0 +1,38 @@
+# Test de încărcare pentru listarea cursurilor (profilul temei: 100 utilizatori activi, p95 < 800 ms)
+# Fiecare utilizator virtual face 5 cereri de listare cu o pauză de 1 secundă între ele (~5 s în total).
+# Deci "arrivalRate: 20" înseamnă aproximativ 20 x 5 = 100 de utilizatori activi în același timp.
+config:
+  target: "http://localhost:3000"
+  phases:
+    - name: "nivel 1 - usor (~25 utilizatori activi)"
+      duration: 30
+      arrivalRate: 5
+    - name: "nivel 2 - profilul temei (~100 utilizatori activi)"
+      duration: 30
+      arrivalRate: 20
+    - name: "nivel 3 - dublu (~250 utilizatori activi)"
+      duration: 30
+      arrivalRate: 50
+    - name: "saturare - crestem pana cand serverul nu mai face fata"
+      duration: 30
+      arrivalRate: 50
+      rampTo: 400
+  payload:
+    path: "tokens.csv"
+    fields: ["token"]
+    skipHeader: true
+  variables:
+    search: ["", "", "", "Programare", "Baze", "Popescu", "Securitate"]
+    sort: ["title", "capacity", "enrollEnd"]
+  http:
+    timeout: 10
+scenarios:
+  - name: "Student rasfoieste cursurile"
+    flow:
+      - loop:
+          - get:
+              url: "/api/courses?search={{ search }}&sort={{ sort }}&page={{ $randomNumber(1, 3) }}&limit=10"
+              headers:
+                Authorization: "Bearer {{ token }}"
+          - think: 1
+        count: 5

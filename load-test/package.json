@@ -1,0 +1,14 @@
+{
+  "name": "inscriere-cursuri-load-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "load": "artillery run listare.yml --output rezultate/listare.json",
+    "concurrency": "artillery run ultimul-loc.yml --output rezultate/ultimul-loc.json",
+    "report": "node rezumat.js rezultate/listare.json"
+  },
+  "devDependencies": {
+    "artillery": "^2.0.34"
+  }
+}

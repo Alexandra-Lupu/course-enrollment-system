@@ -1,0 +1,1895 @@
+{
+  "aggregate": {
+    "period": 1797881100000,
+    "counters": {
+      "vusers.created_by_name.Student rasfoieste cursurile": 9000,
+      "vusers.created": 9000,
+      "http.requests": 45000,
+      "http.codes.200": 45000,
+      "http.responses": 45000,
+      "http.downloaded_bytes": 77487986,
+      "plugins.metrics-by-endpoint./api/courses.codes.200": 45000,
+      "vusers.failed": 0,
+      "vusers.completed": 9000
+    },
+    "rates": {
+      "http.request_rate": 377
+    },
+    "firstCounterAt": 1797880972095,
+    "firstHistogramAt": 1797880972149,
+    "lastCounterAt": 1797881100521,
+    "lastHistogramAt": 1797881100521,
+    "firstMetricAt": 1797880972095,
+    "lastMetricAt": 1797881100521,
+    "summaries": {
+      "http.response_time": {
+        "min": 0,
+        "max": 5457,
+        "count": 45000,
+        "mean": 252.7,
+        "p50": 5,
+        "median": 5,
+        "p75": 12.1,
+        "p90": 54.1,
+        "p95": 2276.1,
+        "p99": 4676.2,
+        "p999": 5378.9
+      },
+      "http.response_time.2xx": {
+        "min": 0,
+        "max": 5457,
+        "count": 45000,
+        "mean": 252.7,
+        "p50": 5,
+        "median": 5,
+        "p75": 12.1,
+        "p90": 54.1,
+        "p95": 2276.1,
+        "p99": 4676.2,
+        "p999": 5378.9
+      },
+      "plugins.metrics-by-endpoint.response_time./api/courses": {
+        "min": 0,
+        "max": 5457,
+        "count": 45000,
+        "mean": 252.7,
+        "p50": 5,
+        "median": 5,
+        "p75": 12.1,
+        "p90": 54.1,
+        "p95": 2276.1,
+        "p99": 4676.2,
+        "p999": 5378.9
+      },
+      "vusers.session_length": {
+        "min": 5010.2,
+        "max": 14015.3,
+        "count": 9000,
+        "mean": 6299.6,
+        "p50": 5065.6,
+        "median": 5065.6,
+        "p75": 7260.8,
+        "p90": 9801.2,
+        "p95": 11050.8,
+        "p99": 12459.8,
+        "p999": 13497.6
+      }
+    },
+    "histograms": {
+      "http.response_time": {
+        "min": 0,
+        "max": 5457,
+        "count": 45000,
+        "mean": 252.7,
+        "p50": 5,
+        "median": 5,
+        "p75": 12.1,
+        "p90": 54.1,
+        "p95": 2276.1,
+        "p99": 4676.2,
+        "p999": 5378.9
+      },
+      "http.response_time.2xx": {
+        "min": 0,
+        "max": 5457,
+        "count": 45000,
+        "mean": 252.7,
+        "p50": 5,
+        "median": 5,
+        "p75": 12.1,
+        "p90": 54.1,
+        "p95": 2276.1,
+        "p99": 4676.2,
+        "p999": 5378.9
+      },
+      "plugins.metrics-by-endpoint.response_time./api/courses": {
+        "min": 0,
+        "max": 5457,
+        "count": 45000,
+        "mean": 252.7,
+        "p50": 5,
+        "median": 5,
+        "p75": 12.1,
+        "p90": 54.1,
+        "p95": 2276.1,
+        "p99": 4676.2,
+        "p999": 5378.9
+      },
+      "vusers.session_length": {
+        "min": 5010.2,
+        "max": 14015.3,
+        "count": 9000,
+        "mean": 6299.6,
+        "p50": 5065.6,
+        "median": 5065.6,
+        "p75": 7260.8,
+        "p90": 9801.2,
+        "p95": 11050.8,
+        "p99": 12459.8,
+        "p999": 13497.6
+      }
+    }
+  },
+  "intermediate": [
+    {
+      "period": "1797880970000",
+      "counters": {
+        "vusers.created_by_name.Student rasfoieste cursurile": 40,
+        "vusers.created": 40,
+        "http.requests": 150,
+        "http.codes.200": 150,
+        "http.responses": 150,
+        "http.downloaded_bytes": 243725,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 150,
+        "vusers.failed": 0,
+        "vusers.completed": 15
+      },
+      "rates": {
+        "http.request_rate": 20
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797880972095,
+      "firstHistogramAt": 1797880972149,
+      "lastCounterAt": 1797880979393,
+      "lastHistogramAt": 1797880979393,
+      "firstMetricAt": 1797880972095,
+      "lastMetricAt": 1797880979393,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 21,
+          "count": 150,
+          "mean": 3.1,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7.9,
+          "p99": 10.1,
+          "p999": 13.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 21,
+          "count": 150,
+          "mean": 3.1,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7.9,
+          "p99": 10.1,
+          "p999": 13.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 21,
+          "count": 150,
+          "mean": 3.1,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7.9,
+          "p99": 10.1,
+          "p999": 13.1
+        },
+        "vusers.session_length": {
+          "min": 5045,
+          "max": 5113,
+          "count": 15,
+          "mean": 5073.9,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 21,
+          "count": 150,
+          "mean": 3.1,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7.9,
+          "p99": 10.1,
+          "p999": 13.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 21,
+          "count": 150,
+          "mean": 3.1,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7.9,
+          "p99": 10.1,
+          "p999": 13.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 21,
+          "count": 150,
+          "mean": 3.1,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7.9,
+          "p99": 10.1,
+          "p999": 13.1
+        },
+        "vusers.session_length": {
+          "min": 5045,
+          "max": 5113,
+          "count": 15,
+          "mean": 5073.9,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      }
+    },
+    {
+      "period": "1797880980000",
+      "counters": {
+        "vusers.created_by_name.Student rasfoieste cursurile": 50,
+        "vusers.created": 50,
+        "http.requests": 250,
+        "http.codes.200": 250,
+        "http.responses": 250,
+        "http.downloaded_bytes": 467445,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 250,
+        "vusers.failed": 0,
+        "vusers.completed": 50
+      },
+      "rates": {
+        "http.request_rate": 30
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797880980093,
+      "firstHistogramAt": 1797880980100,
+      "lastCounterAt": 1797880989394,
+      "lastHistogramAt": 1797880989394,
+      "firstMetricAt": 1797880980093,
+      "lastMetricAt": 1797880989394,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 10,
+          "count": 250,
+          "mean": 2.9,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7,
+          "p99": 8.9,
+          "p999": 8.9
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 10,
+          "count": 250,
+          "mean": 2.9,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7,
+          "p99": 8.9,
+          "p999": 8.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 10,
+          "count": 250,
+          "mean": 2.9,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7,
+          "p99": 8.9,
+          "p999": 8.9
+        },
+        "vusers.session_length": {
+          "min": 5035.3,
+          "max": 5102.7,
+          "count": 50,
+          "mean": 5059.6,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 10,
+          "count": 250,
+          "mean": 2.9,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7,
+          "p99": 8.9,
+          "p999": 8.9
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 10,
+          "count": 250,
+          "mean": 2.9,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7,
+          "p99": 8.9,
+          "p999": 8.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 10,
+          "count": 250,
+          "mean": 2.9,
+          "p50": 2,
+          "median": 2,
+          "p75": 4,
+          "p90": 6,
+          "p95": 7,
+          "p99": 8.9,
+          "p999": 8.9
+        },
+        "vusers.session_length": {
+          "min": 5035.3,
+          "max": 5102.7,
+          "count": 50,
+          "mean": 5059.6,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      }
+    },
+    {
+      "period": "1797880990000",
+      "counters": {
+        "vusers.created_by_name.Student rasfoieste cursurile": 50,
+        "vusers.created": 50,
+        "http.requests": 250,
+        "http.codes.200": 250,
+        "http.responses": 250,
+        "http.downloaded_bytes": 458250,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 250,
+        "vusers.failed": 0,
+        "vusers.completed": 50
+      },
+      "rates": {
+        "http.request_rate": 30
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797880990093,
+      "firstHistogramAt": 1797880990100,
+      "lastCounterAt": 1797880999395,
+      "lastHistogramAt": 1797880999395,
+      "firstMetricAt": 1797880990093,
+      "lastMetricAt": 1797880999395,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 17,
+          "count": 250,
+          "mean": 3.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 7,
+          "p95": 8.9,
+          "p99": 12.1,
+          "p999": 16
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 17,
+          "count": 250,
+          "mean": 3.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 7,
+          "p95": 8.9,
+          "p99": 12.1,
+          "p999": 16
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 17,
+          "count": 250,
+          "mean": 3.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 7,
+          "p95": 8.9,
+          "p99": 12.1,
+          "p999": 16
+        },
+        "vusers.session_length": {
+          "min": 5029.3,
+          "max": 5087.1,
+          "count": 50,
+          "mean": 5060.3,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 17,
+          "count": 250,
+          "mean": 3.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 7,
+          "p95": 8.9,
+          "p99": 12.1,
+          "p999": 16
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 17,
+          "count": 250,
+          "mean": 3.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 7,
+          "p95": 8.9,
+          "p99": 12.1,
+          "p999": 16
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 17,
+          "count": 250,
+          "mean": 3.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 7,
+          "p95": 8.9,
+          "p99": 12.1,
+          "p999": 16
+        },
+        "vusers.session_length": {
+          "min": 5029.3,
+          "max": 5087.1,
+          "count": 50,
+          "mean": 5060.3,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      }
+    },
+    {
+      "period": "1797881000000",
+      "counters": {
+        "vusers.created_by_name.Student rasfoieste cursurile": 177,
+        "vusers.created": 177,
+        "http.requests": 735,
+        "http.codes.200": 735,
+        "http.responses": 735,
+        "http.downloaded_bytes": 1235891,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 735,
+        "vusers.failed": 0,
+        "vusers.completed": 102
+      },
+      "rates": {
+        "http.request_rate": 85
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881000093,
+      "firstHistogramAt": 1797881000104,
+      "lastCounterAt": 1797881009990,
+      "lastHistogramAt": 1797881009990,
+      "firstMetricAt": 1797881000093,
+      "lastMetricAt": 1797881009990,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 20,
+          "count": 735,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 13.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 20,
+          "count": 735,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 13.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 20,
+          "count": 735,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 13.1
+        },
+        "vusers.session_length": {
+          "min": 5022,
+          "max": 5098.3,
+          "count": 102,
+          "mean": 5060.6,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 20,
+          "count": 735,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 13.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 20,
+          "count": 735,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 13.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 20,
+          "count": 735,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 13.1
+        },
+        "vusers.session_length": {
+          "min": 5022,
+          "max": 5098.3,
+          "count": 102,
+          "mean": 5060.6,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      }
+    },
+    {
+      "period": "1797881010000",
+      "counters": {
+        "vusers.created_by_name.Student rasfoieste cursurile": 200,
+        "vusers.created": 200,
+        "http.requests": 1000,
+        "http.codes.200": 1000,
+        "http.responses": 1000,
+        "http.downloaded_bytes": 1732805,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 1000,
+        "vusers.failed": 0,
+        "vusers.completed": 200
+      },
+      "rates": {
+        "http.request_rate": 102
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881010007,
+      "firstHistogramAt": 1797881010013,
+      "lastCounterAt": 1797881019996,
+      "lastHistogramAt": 1797881019996,
+      "firstMetricAt": 1797881010007,
+      "lastMetricAt": 1797881019996,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 15,
+          "count": 1000,
+          "mean": 2.3,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 15,
+          "count": 1000,
+          "mean": 2.3,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 15,
+          "count": 1000,
+          "mean": 2.3,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "vusers.session_length": {
+          "min": 5020.6,
+          "max": 5087.9,
+          "count": 200,
+          "mean": 5058.2,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 15,
+          "count": 1000,
+          "mean": 2.3,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 15,
+          "count": 1000,
+          "mean": 2.3,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 15,
+          "count": 1000,
+          "mean": 2.3,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "vusers.session_length": {
+          "min": 5020.6,
+          "max": 5087.9,
+          "count": 200,
+          "mean": 5058.2,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      }
+    },
+    {
+      "period": "1797881020000",
+      "counters": {
+        "vusers.created_by_name.Student rasfoieste cursurile": 200,
+        "vusers.created": 200,
+        "http.requests": 1000,
+        "http.codes.200": 1000,
+        "http.responses": 1000,
+        "http.downloaded_bytes": 1784728,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 1000,
+        "vusers.failed": 0,
+        "vusers.completed": 200
+      },
+      "rates": {
+        "http.request_rate": 102
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881020007,
+      "firstHistogramAt": 1797881020012,
+      "lastCounterAt": 1797881029999,
+      "lastHistogramAt": 1797881029999,
+      "firstMetricAt": 1797881020007,
+      "lastMetricAt": 1797881029999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 16,
+          "count": 1000,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 16,
+          "count": 1000,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 16,
+          "count": 1000,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "vusers.session_length": {
+          "min": 5017.8,
+          "max": 5079.2,
+          "count": 200,
+          "mean": 5054.2,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 16,
+          "count": 1000,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 16,
+          "count": 1000,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 16,
+          "count": 1000,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "vusers.session_length": {
+          "min": 5017.8,
+          "max": 5079.2,
+          "count": 200,
+          "mean": 5054.2,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      }
+    },
+    {
+      "period": "1797881030000",
+      "counters": {
+        "vusers.created_by_name.Student rasfoieste cursurile": 459,
+        "vusers.created": 459,
+        "http.requests": 1990,
+        "http.codes.200": 1990,
+        "http.responses": 1990,
+        "http.downloaded_bytes": 3339038,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 1990,
+        "vusers.failed": 0,
+        "vusers.completed": 307
+      },
+      "rates": {
+        "http.request_rate": 208
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881030007,
+      "firstHistogramAt": 1797881030011,
+      "lastCounterAt": 1797881039995,
+      "lastHistogramAt": 1797881039995,
+      "firstMetricAt": 1797881030007,
+      "lastMetricAt": 1797881039995,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 30,
+          "count": 1990,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 13.1,
+          "p999": 23.8
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 30,
+          "count": 1990,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 13.1,
+          "p999": 23.8
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 30,
+          "count": 1990,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 13.1,
+          "p999": 23.8
+        },
+        "vusers.session_length": {
+          "min": 5012.4,
+          "max": 5095.3,
+          "count": 307,
+          "mean": 5054.3,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 30,
+          "count": 1990,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 13.1,
+          "p999": 23.8
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 30,
+          "count": 1990,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 13.1,
+          "p999": 23.8
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 30,
+          "count": 1990,
+          "mean": 2.4,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 5,
+          "p95": 6,
+          "p99": 13.1,
+          "p999": 23.8
+        },
+        "vusers.session_length": {
+          "min": 5012.4,
+          "max": 5095.3,
+          "count": 307,
+          "mean": 5054.3,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      }
+    },
+    {
+      "period": "1797881040000",
+      "counters": {
+        "http.requests": 2501,
+        "http.codes.200": 2500,
+        "http.responses": 2500,
+        "http.downloaded_bytes": 4664191,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 2500,
+        "vusers.failed": 0,
+        "vusers.completed": 500,
+        "vusers.created_by_name.Student rasfoieste cursurile": 500,
+        "vusers.created": 500
+      },
+      "rates": {
+        "http.request_rate": 250
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881040008,
+      "firstHistogramAt": 1797881040015,
+      "lastCounterAt": 1797881049999,
+      "lastHistogramAt": 1797881049999,
+      "firstMetricAt": 1797881040008,
+      "lastMetricAt": 1797881049999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 23,
+          "count": 2500,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 4,
+          "p95": 6,
+          "p99": 10.1,
+          "p999": 13.9
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 23,
+          "count": 2500,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 4,
+          "p95": 6,
+          "p99": 10.1,
+          "p999": 13.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 23,
+          "count": 2500,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 4,
+          "p95": 6,
+          "p99": 10.1,
+          "p999": 13.9
+        },
+        "vusers.session_length": {
+          "min": 5013.7,
+          "max": 5121.9,
+          "count": 500,
+          "mean": 5054.5,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5168
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 23,
+          "count": 2500,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 4,
+          "p95": 6,
+          "p99": 10.1,
+          "p999": 13.9
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 23,
+          "count": 2500,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 4,
+          "p95": 6,
+          "p99": 10.1,
+          "p999": 13.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 23,
+          "count": 2500,
+          "mean": 2.2,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 4,
+          "p95": 6,
+          "p99": 10.1,
+          "p999": 13.9
+        },
+        "vusers.session_length": {
+          "min": 5013.7,
+          "max": 5121.9,
+          "count": 500,
+          "mean": 5054.5,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5168
+        }
+      }
+    },
+    {
+      "period": "1797881050000",
+      "counters": {
+        "http.codes.200": 2501,
+        "http.responses": 2501,
+        "http.downloaded_bytes": 3973550,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 2501,
+        "http.requests": 2501,
+        "vusers.failed": 0,
+        "vusers.completed": 500,
+        "vusers.created_by_name.Student rasfoieste cursurile": 500,
+        "vusers.created": 500
+      },
+      "rates": {
+        "http.request_rate": 250
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881050000,
+      "firstHistogramAt": 1797881050000,
+      "lastCounterAt": 1797881059999,
+      "lastHistogramAt": 1797881059999,
+      "firstMetricAt": 1797881050000,
+      "lastMetricAt": 1797881059999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 24,
+          "count": 2501,
+          "mean": 2,
+          "p50": 2,
+          "median": 2,
+          "p75": 2,
+          "p90": 4,
+          "p95": 5,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 24,
+          "count": 2501,
+          "mean": 2,
+          "p50": 2,
+          "median": 2,
+          "p75": 2,
+          "p90": 4,
+          "p95": 5,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 24,
+          "count": 2501,
+          "mean": 2,
+          "p50": 2,
+          "median": 2,
+          "p75": 2,
+          "p90": 4,
+          "p95": 5,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "vusers.session_length": {
+          "min": 5010.2,
+          "max": 5093.1,
+          "count": 500,
+          "mean": 5050.7,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 24,
+          "count": 2501,
+          "mean": 2,
+          "p50": 2,
+          "median": 2,
+          "p75": 2,
+          "p90": 4,
+          "p95": 5,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 24,
+          "count": 2501,
+          "mean": 2,
+          "p50": 2,
+          "median": 2,
+          "p75": 2,
+          "p90": 4,
+          "p95": 5,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 24,
+          "count": 2501,
+          "mean": 2,
+          "p50": 2,
+          "median": 2,
+          "p75": 2,
+          "p90": 4,
+          "p95": 5,
+          "p99": 8.9,
+          "p999": 15
+        },
+        "vusers.session_length": {
+          "min": 5010.2,
+          "max": 5093.1,
+          "count": 500,
+          "mean": 5050.7,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5065.6
+        }
+      }
+    },
+    {
+      "period": "1797881060000",
+      "counters": {
+        "http.requests": 3631,
+        "http.codes.200": 3613,
+        "http.responses": 3613,
+        "http.downloaded_bytes": 6172004,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 3612,
+        "vusers.failed": 0,
+        "vusers.completed": 552,
+        "vusers.created_by_name.Student rasfoieste cursurile": 885,
+        "vusers.created": 885
+      },
+      "rates": {
+        "http.request_rate": 368
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881060000,
+      "firstHistogramAt": 1797881060001,
+      "lastCounterAt": 1797881069999,
+      "lastHistogramAt": 1797881069999,
+      "firstMetricAt": 1797881060000,
+      "lastMetricAt": 1797881069999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 153,
+          "count": 3613,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 8.9,
+          "p95": 13.9,
+          "p99": 34.1,
+          "p999": 111.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 153,
+          "count": 3613,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 8.9,
+          "p95": 13.9,
+          "p99": 34.1,
+          "p999": 111.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 153,
+          "count": 3612,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 8.9,
+          "p95": 13.9,
+          "p99": 34.1,
+          "p999": 111.1
+        },
+        "vusers.session_length": {
+          "min": 5017.7,
+          "max": 5125.2,
+          "count": 552,
+          "mean": 5057.8,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5168
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 153,
+          "count": 3613,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 8.9,
+          "p95": 13.9,
+          "p99": 34.1,
+          "p999": 111.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 153,
+          "count": 3613,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 8.9,
+          "p95": 13.9,
+          "p99": 34.1,
+          "p999": 111.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 153,
+          "count": 3612,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 5,
+          "p90": 8.9,
+          "p95": 13.9,
+          "p99": 34.1,
+          "p999": 111.1
+        },
+        "vusers.session_length": {
+          "min": 5017.7,
+          "max": 5125.2,
+          "count": 552,
+          "mean": 5057.8,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5065.6,
+          "p95": 5065.6,
+          "p99": 5065.6,
+          "p999": 5168
+        }
+      }
+    },
+    {
+      "period": "1797881070000",
+      "counters": {
+        "http.requests": 9068,
+        "http.codes.200": 9087,
+        "http.responses": 9087,
+        "http.downloaded_bytes": 15798661,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 9087,
+        "vusers.created_by_name.Student rasfoieste cursurile": 2061,
+        "vusers.created": 2061,
+        "vusers.failed": 0,
+        "vusers.completed": 1447
+      },
+      "rates": {
+        "http.request_rate": 909
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881070000,
+      "firstHistogramAt": 1797881070000,
+      "lastCounterAt": 1797881079999,
+      "lastHistogramAt": 1797881079999,
+      "firstMetricAt": 1797881070000,
+      "lastMetricAt": 1797881079999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 227,
+          "count": 9087,
+          "mean": 11.6,
+          "p50": 5,
+          "median": 5,
+          "p75": 10.9,
+          "p90": 26.8,
+          "p95": 44.3,
+          "p99": 111.1,
+          "p999": 183.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 227,
+          "count": 9087,
+          "mean": 11.6,
+          "p50": 5,
+          "median": 5,
+          "p75": 10.9,
+          "p90": 26.8,
+          "p95": 44.3,
+          "p99": 111.1,
+          "p999": 183.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 227,
+          "count": 9087,
+          "mean": 11.6,
+          "p50": 5,
+          "median": 5,
+          "p75": 10.9,
+          "p90": 26.8,
+          "p95": 44.3,
+          "p99": 111.1,
+          "p999": 183.1
+        },
+        "vusers.session_length": {
+          "min": 5029.4,
+          "max": 5403.2,
+          "count": 1447,
+          "mean": 5092.5,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5168,
+          "p95": 5168,
+          "p99": 5272.4,
+          "p999": 5378.9
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 227,
+          "count": 9087,
+          "mean": 11.6,
+          "p50": 5,
+          "median": 5,
+          "p75": 10.9,
+          "p90": 26.8,
+          "p95": 44.3,
+          "p99": 111.1,
+          "p999": 183.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 227,
+          "count": 9087,
+          "mean": 11.6,
+          "p50": 5,
+          "median": 5,
+          "p75": 10.9,
+          "p90": 26.8,
+          "p95": 44.3,
+          "p99": 111.1,
+          "p999": 183.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 227,
+          "count": 9087,
+          "mean": 11.6,
+          "p50": 5,
+          "median": 5,
+          "p75": 10.9,
+          "p90": 26.8,
+          "p95": 44.3,
+          "p99": 111.1,
+          "p999": 183.1
+        },
+        "vusers.session_length": {
+          "min": 5029.4,
+          "max": 5403.2,
+          "count": 1447,
+          "mean": 5092.5,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 5168,
+          "p95": 5168,
+          "p99": 5272.4,
+          "p999": 5378.9
+        }
+      }
+    },
+    {
+      "period": "1797881080000",
+      "counters": {
+        "vusers.created_by_name.Student rasfoieste cursurile": 3256,
+        "vusers.created": 3256,
+        "http.requests": 12657,
+        "http.codes.200": 11569,
+        "http.responses": 11569,
+        "http.downloaded_bytes": 19569813,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 11570,
+        "vusers.failed": 0,
+        "vusers.completed": 1984
+      },
+      "rates": {
+        "http.request_rate": 1269
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881080000,
+      "firstHistogramAt": 1797881080000,
+      "lastCounterAt": 1797881089999,
+      "lastHistogramAt": 1797881089999,
+      "firstMetricAt": 1797881080000,
+      "lastMetricAt": 1797881089999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 2664,
+          "count": 11569,
+          "mean": 227.7,
+          "p50": 7,
+          "median": 7,
+          "p75": 16,
+          "p90": 327.1,
+          "p95": 2186.8,
+          "p99": 2515.5,
+          "p999": 2671
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 2664,
+          "count": 11569,
+          "mean": 227.7,
+          "p50": 7,
+          "median": 7,
+          "p75": 16,
+          "p90": 327.1,
+          "p95": 2186.8,
+          "p99": 2515.5,
+          "p999": 2671
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 2664,
+          "count": 11570,
+          "mean": 227.7,
+          "p50": 7,
+          "median": 7,
+          "p75": 16,
+          "p90": 327.1,
+          "p95": 2186.8,
+          "p99": 2515.5,
+          "p999": 2671
+        },
+        "vusers.session_length": {
+          "min": 5027,
+          "max": 7692.6,
+          "count": 1984,
+          "mean": 5335.2,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 7117,
+          "p95": 7260.8,
+          "p99": 7407.5,
+          "p999": 7557.1
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 2664,
+          "count": 11569,
+          "mean": 227.7,
+          "p50": 7,
+          "median": 7,
+          "p75": 16,
+          "p90": 327.1,
+          "p95": 2186.8,
+          "p99": 2515.5,
+          "p999": 2671
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 2664,
+          "count": 11569,
+          "mean": 227.7,
+          "p50": 7,
+          "median": 7,
+          "p75": 16,
+          "p90": 327.1,
+          "p95": 2186.8,
+          "p99": 2515.5,
+          "p999": 2671
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 2664,
+          "count": 11570,
+          "mean": 227.7,
+          "p50": 7,
+          "median": 7,
+          "p75": 16,
+          "p90": 327.1,
+          "p95": 2186.8,
+          "p99": 2515.5,
+          "p999": 2671
+        },
+        "vusers.session_length": {
+          "min": 5027,
+          "max": 7692.6,
+          "count": 1984,
+          "mean": 5335.2,
+          "p50": 5065.6,
+          "median": 5065.6,
+          "p75": 5065.6,
+          "p90": 7117,
+          "p95": 7260.8,
+          "p99": 7407.5,
+          "p999": 7557.1
+        }
+      }
+    },
+    {
+      "period": "1797881090000",
+      "counters": {
+        "http.requests": 9267,
+        "http.codes.200": 10355,
+        "http.responses": 10355,
+        "http.downloaded_bytes": 18047885,
+        "plugins.metrics-by-endpoint./api/courses.codes.200": 10355,
+        "vusers.created_by_name.Student rasfoieste cursurile": 622,
+        "vusers.created": 622,
+        "vusers.failed": 0,
+        "vusers.completed": 3056
+      },
+      "rates": {
+        "http.request_rate": 990
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1797881090000,
+      "firstHistogramAt": 1797881090000,
+      "lastCounterAt": 1797881099974,
+      "lastHistogramAt": 1797881099974,
+      "firstMetricAt": 1797881090000,
+      "lastMetricAt": 1797881099974,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 5457,
+          "count": 10355,
+          "mean": 829.5,
+          "p50": 12.1,
+          "median": 12.1,
+          "p75": 632.8,
+          "p90": 3905.8,
+          "p95": 4676.2,
+          "p99": 5168,
+          "p999": 5378.9
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 5457,
+          "count": 10355,
+          "mean": 829.5,
+          "p50": 12.1,
+          "median": 12.1,
+          "p75": 632.8,
+          "p90": 3905.8,
+          "p95": 4676.2,
+          "p99": 5168,
+          "p999": 5378.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 5457,
+          "count": 10355,
+          "mean": 829.5,
+          "p50": 12.1,
+          "median": 12.1,
+          "p75": 632.8,
+          "p90": 3905.8,
+          "p95": 4676.2,
+          "p99": 5168,
+          "p999": 5378.9
+        },
+        "vusers.session_length": {
+          "min": 5039.7,
+          "max": 14015.3,
+          "count": 3056,
+          "mean": 8463.5,
+          "p50": 8352,
+          "median": 8352,
+          "p75": 9999.2,
+          "p90": 11501.8,
+          "p95": 11971.2,
+          "p99": 13230.3,
+          "p999": 13497.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 5457,
+          "count": 10355,
+          "mean": 829.5,
+          "p50": 12.1,
+          "median": 12.1,
+          "p75": 632.8,
+          "p90": 3905.8,
+          "p95": 4676.2,
+          "p99": 5168,
+          "p999": 5378.9
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 5457,
+          "count": 10355,
+          "mean": 829.5,
+          "p50": 12.1,
+          "median": 12.1,
+          "p75": 632.8,
+          "p90": 3905.8,
+          "p95": 4676.2,
+          "p99": 5168,
+          "p999": 5378.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/courses": {
+          "min": 0,
+          "max": 5457,
+          "count": 10355,
+          "mean": 829.5,
+          "p50": 12.1,
+          "median": 12.1,
+          "p75": 632.8,
+          "p90": 3905.8,
+          "p95": 4676.2,
+          "p99": 5168,
+          "p999": 5378.9
+        },
+        "vusers.session_length": {
+          "min": 5039.7,
+          "max": 14015.3,
+          "count": 3056,
+          "mean": 8463.5,
+          "p50": 8352,
+          "median": 8352,
+          "p75": 9999.2,
+          "p90": 11501.8,
+          "p95": 11971.2,
+          "p99": 13230.3,
+          "p999": 13497.6
+        }
+      }
+    },
+    {
+      "period": "1797881100000",
+      "counters": {
+        "vusers.failed": 0,
+        "vusers.completed": 37
+      },
+      "rates": {},
+      "firstCounterAt": 1797881100006,
+      "firstHistogramAt": 1797881100006,
+      "lastCounterAt": 1797881100521,
+      "lastHistogramAt": 1797881100521,
+      "firstMetricAt": 1797881100006,
+      "lastMetricAt": 1797881100521,
+      "summaries": {
+        "vusers.session_length": {
+          "min": 8888.6,
+          "max": 11003.6,
+          "count": 37,
+          "mean": 9745.4,
+          "p50": 9607.1,
+          "median": 9607.1,
+          "p75": 10201.2,
+          "p90": 10617.5,
+          "p95": 10832,
+          "p99": 11050.8,
+          "p999": 11050.8
+        }
+      },
+      "histograms": {
+        "vusers.session_length": {
+          "min": 8888.6,
+          "max": 11003.6,
+          "count": 37,
+          "mean": 9745.4,
+          "p50": 9607.1,
+          "median": 9607.1,
+          "p75": 10201.2,
+          "p90": 10617.5,
+          "p95": 10832,
+          "p99": 11050.8,
+          "p999": 11050.8
+        }
+      }
+    }
+  ]
+}
