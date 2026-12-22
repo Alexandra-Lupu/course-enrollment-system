@@ -29,6 +29,7 @@ button.link { background: none; color: #1f3b73; text-decoration: underline; padd
 table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 16px; }
 th, td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
 .actions { display: flex; gap: 6px; }
+.report-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 .badge { padding: 2px 8px; border-radius: 10px; font-size: .85rem; }
 .badge.ACTIVE { background: #d6f5dd; color: #1b6b2f; }

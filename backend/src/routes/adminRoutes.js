@@ -54,15 +54,39 @@ router.get('/courses/:id/enrollments', async (req, res, next) => {
 });
 
 // Raport: pentru fiecare curs - capacitate, înscriși activi, câți așteaptă, grad de ocupare
+async function getReport() {
+  const [rows] = await sequelize.query(`
+    SELECT c.id, c.title, c.capacity, c.enrolledCount AS active,
+           (SELECT COUNT(*) FROM Enrollments e WHERE e.courseId = c.id AND e.status = 'WAITLISTED') AS waitlisted,
+           ROUND(100.0 * c.enrolledCount / c.capacity, 1) AS occupancy
+    FROM Courses c ORDER BY occupancy DESC, c.title ASC
+  `);
+  return rows;
+}
+
 router.get('/reports', async (req, res, next) => {
   try {
-    const [rows] = await sequelize.query(`
-      SELECT c.id, c.title, c.capacity, c.enrolledCount AS active,
-             (SELECT COUNT(*) FROM Enrollments e WHERE e.courseId = c.id AND e.status = 'WAITLISTED') AS waitlisted,
-             ROUND(100.0 * c.enrolledCount / c.capacity, 1) AS occupancy
-      FROM Courses c ORDER BY occupancy DESC, c.title ASC
-    `);
-    res.json(rows);
+    res.json(await getReport());
+  } catch (err) { next(err); }
+});
+
+// Valoare pentru o celulă CSV: între ghilimele dacă are virgulă, ghilimele sau rând nou
+export function csvValue(value) {
+  const text = String(value ?? '');
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+// Același raport, descărcat ca fișier CSV (se deschide în Excel)
+router.get('/reports.csv', async (req, res, next) => {
+  try {
+    const rows = await getReport();
+    const header = 'id,title,capacity,active,waitlisted,occupancy';
+    const lines = rows.map((r) =>
+      [r.id, r.title, r.capacity, r.active, r.waitlisted, r.occupancy].map(csvValue).join(',')
+    );
+    res.type('text/csv');
+    res.attachment('raport-ocupare.csv');
+    res.send([header, ...lines].join('\n'));
   } catch (err) { next(err); }
 });
 
