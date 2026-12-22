@@ -1,5 +1,4 @@
-// Toate cererile către server trec prin această funcție.
-// Pune automat tokenul de login și transformă erorile serverului în mesaje simple.
+// fetch cu token si mesaj de eroare
 export async function api(path, { method = 'GET', body } = {}) {
   const token = localStorage.getItem('token');
   const res = await fetch(`/api${path}`, {
@@ -12,7 +11,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    // tokenul a expirat -> ieșim din cont
+    // token expirat
     if (res.status === 401 && token) {
       localStorage.clear();
       window.location.href = '/login';

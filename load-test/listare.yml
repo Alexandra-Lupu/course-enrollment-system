@@ -1,6 +1,6 @@
-# Test de încărcare pentru listarea cursurilor (profilul temei: 100 utilizatori activi, p95 < 800 ms)
-# Fiecare utilizator virtual face 5 cereri de listare cu o pauză de 1 secundă între ele (~5 s în total).
-# Deci "arrivalRate: 20" înseamnă aproximativ 20 x 5 = 100 de utilizatori activi în același timp.
+# test de incarcare pentru listarea cursurilor
+# fiecare utilizator face 5 cereri, cu 1s pauza
+# arrivalRate 20 = aprox. 100 utilizatori activi
 config:
   target: "http://localhost:3000"
   phases:

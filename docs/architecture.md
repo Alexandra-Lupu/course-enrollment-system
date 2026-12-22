@@ -39,7 +39,7 @@
 | GET | /api/courses?search&sort&order&page&limit&available | logat | listare cu filtrare/ordonare/paginare |
 | GET | /api/courses/:id | logat | detalii curs |
 | POST | /api/courses/:id/enroll | STUDENT | inscriere (ACTIVE sau WAITLISTED) |
-| GET | /api/enrollments/me | logat | inscrierile mele |
+| GET | /api/enrollments/me | logat | inscrierile mele (cu `waitlistPosition` pentru cele in asteptare) |
 | POST | /api/enrollments/:id/cancel | proprietarul sau ADMIN | anulare + promovare din asteptare |
 | POST | /api/admin/courses | ADMIN | curs nou |
 | PUT | /api/admin/courses/:id | ADMIN | modificare (inclusiv capacitate) |

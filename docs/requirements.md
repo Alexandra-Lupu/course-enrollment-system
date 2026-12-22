@@ -42,7 +42,7 @@ Tranzitiile permise sunt scrise explicit in `TRANSITIONS` (backend/src/enrollmen
 - In afara perioadei de inscriere, butonul este dezactivat si serverul respinge cererea (409).
 
 ### F2. Studentul isi anuleaza inscrierea, iar primul din asteptare primeste locul
-- Studentul vede la "Inscrierile mele" toate inscrierile cu starea lor.
+- Studentul vede la "Inscrierile mele" toate inscrierile cu starea lor; la cele in asteptare vede si pozitia pe lista.
 - Cand anuleaza o inscriere `ACTIVE`, aceasta devine `CANCELLED`, iar primul student `WAITLISTED` devine automat `ACTIVE` si primeste un email (serviciu extern).
 - Nu poate anula inscrierea altui student (403). O a doua anulare da 409 `INVALID_TRANSITION`.
 

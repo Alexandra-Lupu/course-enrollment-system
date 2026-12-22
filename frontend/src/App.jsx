@@ -6,7 +6,7 @@ import MyEnrollmentsPage from './pages/MyEnrollmentsPage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 
 export default function App() {
-  // utilizatorul logat este ținut în localStorage, ca să rămână după refresh
+  // userul ramane logat dupa refresh
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user') || 'null'));
   const navigate = useNavigate();
 

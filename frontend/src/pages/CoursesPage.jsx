@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, formatDate, STATUS_TEXT } from '../api.js';
 
-// Lista de cursuri pentru student: căutare, ordonare, filtrare, paginare și înscriere
 export default function CoursesPage() {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('title');
@@ -27,7 +26,6 @@ export default function CoursesPage() {
     }
   }
 
-  // reîncărcăm lista când se schimbă ordonarea, filtrul sau pagina
   useEffect(() => { load(); }, [sort, order, available, page]);
 
   function onSearch(e) {

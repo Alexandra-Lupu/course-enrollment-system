@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, STATUS_TEXT } from '../api.js';
 
-// Înscrierile studentului: stare + buton de anulare
 export default function MyEnrollmentsPage() {
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -46,7 +45,10 @@ export default function MyEnrollmentsPage() {
             <tr key={e.id} data-testid="enrollment">
               <td>{e.Course.title}</td>
               <td>{e.Course.teacher}</td>
-              <td><span className={`badge ${e.status}`}>{STATUS_TEXT[e.status]}</span></td>
+              <td>
+                <span className={`badge ${e.status}`}>{STATUS_TEXT[e.status]}</span>
+                {e.status === 'WAITLISTED' && <span className="muted"> Poziția {e.waitlistPosition}</span>}
+              </td>
               <td>{e.status !== 'CANCELLED' && <button onClick={() => cancel(e.id)}>Anulează</button>}</td>
             </tr>
           ))}

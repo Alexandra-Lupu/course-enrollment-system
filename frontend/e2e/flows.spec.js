@@ -1,4 +1,3 @@
-// Teste END-TO-END: un browser real parcurge fluxurile ca un utilizator
 import { test, expect } from '@playwright/test';
 
 async function login(page, email) {
@@ -25,13 +24,13 @@ test('student: caută cursul, se înscrie, îl vede la "Înscrierile mele" și a
   const row = page.getByTestId('enrollment').filter({ hasText: 'Curs cu un singur loc' });
   await expect(row.getByText('Înscris')).toBeVisible();
 
-  page.on('dialog', (d) => d.accept()); // confirmarea "Sigur anulezi?"
+  page.on('dialog', (d) => d.accept());
   await row.getByRole('button', { name: 'Anulează' }).click();
   await expect(row.getByText('Anulat')).toBeVisible();
 });
 
 test('student 2 intră pe lista de așteptare când cursul e plin', async ({ page }) => {
-  // student3 ocupă locul prin API, apoi student2 încearcă din interfață
+  // student3 ocupa locul prin API
   const res = await page.request.post('/api/auth/login', { data: { email: 'student3@test.ro', password: 'parola123' } });
   const { token } = await res.json();
   const list = await page.request.get('/api/courses?search=un singur loc', { headers: { Authorization: `Bearer ${token}` } });
@@ -60,5 +59,5 @@ test('admin: vede raportul și adaugă un curs; studentul nu vede pagina de admi
   await page.getByRole('button', { name: 'Ieșire' }).click();
   await login(page, 'student1@test.ro');
   await page.goto('/admin');
-  await expect(page).toHaveURL(/\/courses/); // redirecționat, nu are acces
+  await expect(page).toHaveURL(/\/courses/);
 });

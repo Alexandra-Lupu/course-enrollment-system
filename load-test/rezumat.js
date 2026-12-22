@@ -1,5 +1,4 @@
-// Afișează un tabel simplu din rezultatul Artillery: pe fiecare interval de 10 s
-// -> cereri/secundă (throughput), p50, p95, erori.   Rulare: node rezumat.js rezultate/listare.json
+// tabel din rezultatul artillery: cereri/s, p50, p95, erori
 import fs from 'node:fs';
 
 const file = process.argv[2] || 'rezultate/listare.json';
@@ -8,7 +7,7 @@ const rows = data.intermediate.map((p, i) => {
   const c = p.counters;
   const sum = (test) => Object.entries(c).filter(([k]) => test(k)).reduce((s, [, v]) => s + v, 0);
   const requests = c['http.requests'] || 0;
-  // erori = răspunsuri 4xx/5xx + cereri fără răspuns (timeout, conexiune refuzată)
+  // 4xx/5xx + cereri fara raspuns
   const errors = sum((k) => /^http\.codes\.[45]/.test(k)) + sum((k) => k.startsWith('errors.'));
   const finished = sum((k) => k.startsWith('http.codes.')) + sum((k) => k.startsWith('errors.'));
   const rt = p.summaries['http.response_time'] || {};

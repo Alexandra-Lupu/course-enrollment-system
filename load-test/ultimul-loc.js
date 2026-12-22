@@ -1,5 +1,4 @@
-// Demonstrație CON pe serverul pornit: 20 de studenți cer în ACELAȘI moment ultimul loc.
-// Rulare (după "npm run seed" și cu serverul pornit): node ultimul-loc.js
+// demo CON: 20 de studenti cer simultan ultimul loc
 const BASE = process.env.TARGET || 'http://localhost:3000';
 const post = (path, body, token) => fetch(`${BASE}/api${path}`, {
   method: 'POST',
@@ -7,7 +6,7 @@ const post = (path, body, token) => fetch(`${BASE}/api${path}`, {
   body: body ? JSON.stringify(body) : undefined
 }).then(async (r) => ({ status: r.status, body: await r.json() }));
 
-// alegem 20 de studenți "noi" (de la 9001 la 9020) și cursul cu un singur loc
+// studentii 9001-9020 si cursul cu un singur loc
 const tokens = [];
 for (let i = 9001; i <= 9020; i++) tokens.push((await post('/auth/login', { email: `student${i}@test.ro`, password: 'parola123' })).body.token);
 const list = await fetch(`${BASE}/api/courses?search=un singur loc`, { headers: { Authorization: `Bearer ${tokens[0]}` } }).then((r) => r.json());

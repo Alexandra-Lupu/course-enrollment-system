@@ -1,5 +1,4 @@
-// Pregătirea testului de încărcare: autentifică 100 de studenți și salvează tokenurile în tokens.csv,
-// astfel încât testul să măsoare listarea cursurilor, nu login-ul.  Rulare: node pregatire.js
+// logheaza 100 de studenti si salveaza tokenurile in tokens.csv
 import fs from 'node:fs';
 
 const BASE = process.env.TARGET || 'http://localhost:3000';

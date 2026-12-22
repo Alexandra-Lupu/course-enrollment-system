@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { api } from '../api.js';
 
-// Pagina de login / creare cont de student
 export default function LoginPage({ onLogin }) {
   const [isRegister, setIsRegister] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', password: '' });

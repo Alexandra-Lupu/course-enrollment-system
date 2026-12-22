@@ -3,14 +3,13 @@ import { api, STATUS_TEXT } from '../api.js';
 
 const emptyCourse = { title: '', teacher: '', description: '', capacity: 20, enrollStart: '', enrollEnd: '' };
 
-// Pagina administratorului: raport cursuri, adăugare curs, modificare capacitate/perioadă, lista înscrișilor
 export default function AdminPage() {
   const [report, setReport] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [form, setForm] = useState(emptyCourse);
-  const [editId, setEditId] = useState(null); // dacă e setat, formularul modifică acel curs
-  const [selected, setSelected] = useState(null); // cursul pentru care vedem înscrierile
+  const [editId, setEditId] = useState(null);
+  const [selected, setSelected] = useState(null);
   const [enrollments, setEnrollments] = useState([]);
 
   async function load() {
@@ -58,7 +57,7 @@ export default function AdminPage() {
     setEnrollments(await api(`/admin/courses/${course.id}/enrollments`));
   }
 
-  // descarcă raportul CSV (cu tokenul de login, de aceea nu e un simplu link)
+  // fetch cu token, de aceea nu e un simplu link
   async function downloadCsv() {
     try {
       const res = await fetch('/api/admin/reports.csv', {
