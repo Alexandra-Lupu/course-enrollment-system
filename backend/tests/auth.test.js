@@ -1,4 +1,3 @@
-// Teste de INTEGRARE pentru autentificare (HTTP + bază de date)
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
@@ -13,7 +12,7 @@ test('înregistrare student -> primește token, parola nu e salvată în clar', 
   assert.equal(res.status, 201);
   assert.ok(res.body.token);
   assert.equal(res.body.user.role, 'STUDENT');
-  assert.equal(res.body.user.passwordHash, undefined); // nu trimitem hash-ul
+  assert.equal(res.body.user.passwordHash, undefined);
 
   const saved = await User.findOne({ where: { email: 'ana@test.ro' } });
   assert.notEqual(saved.passwordHash, 'parola123');

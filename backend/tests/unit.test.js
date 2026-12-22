@@ -1,4 +1,3 @@
-// Teste de UNITATE pentru regulile de business (fără HTTP)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { canTransition, isWindowOpen } from '../src/enrollmentService.js';
@@ -41,7 +40,6 @@ test('validare curs: complet vs parțial', () => {
   assert.deepEqual(partial, { capacity: 10 });
 });
 
-// mic "res" fals ca să testăm middleware-ul de erori
 function fakeRes() {
   return { code: 0, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
 }
@@ -63,5 +61,5 @@ test('erori: formatul este mereu { error: { code, message } }', () => {
   const r5 = fakeRes(); errorHandler(new Error('ceva intern secret'), {}, r5);
   console.error = orig;
   assert.equal(r5.code, 500);
-  assert.equal(r5.body.error.message, 'Eroare internă'); // nu dezvăluim detalii interne
+  assert.equal(r5.body.error.message, 'Eroare internă');
 });

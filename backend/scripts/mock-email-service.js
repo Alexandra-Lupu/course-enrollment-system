@@ -1,7 +1,6 @@
-// Simulator local pentru serviciul extern de email (cost zero).
-// Rulare: npm run mock-email   (pornește pe portul 4001)
-// Contract: POST /send  { to, subject, text }  ->  200 { id }  |  400 date lipsă  |  500 eroare simulată
-// MOCK_FAIL_RATE=0.3 -> 30% din cereri dau eroare; MOCK_DELAY_MS=3000 -> simulează un serviciu lent (timeout)
+// simulator pentru serviciul de email (port 4001)
+// POST /send { to, subject, text } -> { id }
+// MOCK_FAIL_RATE si MOCK_DELAY_MS simuleaza erori si raspunsuri lente
 import express from 'express';
 
 const app = express();
@@ -19,6 +18,6 @@ app.post('/send', async (req, res) => {
   res.json({ id: sent.length });
 });
 
-app.get('/sent', (req, res) => res.json(sent)); // pentru verificare manuală
+app.get('/sent', (req, res) => res.json(sent));
 
 app.listen(4001, () => console.log('Simulator email pornit pe http://localhost:4001'));

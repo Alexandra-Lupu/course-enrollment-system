@@ -1,4 +1,3 @@
-// Teste de INTEGRARE: înscriere, listă de așteptare, anulare, promovare, invariante
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
@@ -21,7 +20,6 @@ test('flux complet: loc, listă de așteptare, anulare și promovare automată',
   const r2 = await enroll(bogdan, course.id);
   assert.equal(r2.body.status, 'WAITLISTED');
 
-  // Ana anulează -> Bogdan primește automat locul
   const r3 = await cancel(ana, r1.body.id);
   assert.equal(r3.status, 200);
   assert.equal(r3.body.status, 'CANCELLED');
@@ -32,6 +30,30 @@ test('flux complet: loc, listă de așteptare, anulare și promovare automată',
 
   const mine = await request(app).get('/api/enrollments/me').set(bogdan.auth);
   assert.equal(mine.body[0].Course.id, course.id);
+});
+
+test('poziția pe lista de așteptare scade când cineva din față pleacă', async () => {
+  const course = await makeCourse({ capacity: 1 });
+  const ana = await makeUser(); const bogdan = await makeUser();
+  const carmen = await makeUser(); const dan = await makeUser();
+  const position = async (s) => (await request(app).get('/api/enrollments/me').set(s.auth)).body[0].waitlistPosition;
+
+  const a = await enroll(ana, course.id);
+  const b = await enroll(bogdan, course.id);
+  await enroll(carmen, course.id);
+  await enroll(dan, course.id);
+  assert.equal(await position(ana), null);
+  assert.equal(await position(bogdan), 1);
+  assert.equal(await position(carmen), 2);
+  assert.equal(await position(dan), 3);
+
+  await cancel(bogdan, b.body.id);
+  assert.equal(await position(carmen), 1);
+  assert.equal(await position(dan), 2);
+
+  await cancel(ana, a.body.id);
+  assert.equal(await position(carmen), null);
+  assert.equal(await position(dan), 1);
 });
 
 test('același student de două ori la același curs -> 409', async () => {
@@ -55,7 +77,6 @@ test('în afara perioadei de înscriere -> 409 (înscriere și anulare)', async 
   assert.equal(res.status, 409);
   assert.equal(res.body.error.code, 'WINDOW_CLOSED');
 
-  // înscriere făcută cât era deschis, apoi perioada se închide
   const course = await makeCourse(); const e = await enroll(s, course.id);
   await course.update({ enrollEnd: new Date(Date.now() - 1000), enrollStart: new Date(Date.now() - 5000) });
   assert.equal((await cancel(s, e.body.id)).body.error.code, 'WINDOW_CLOSED');
@@ -128,7 +149,7 @@ test('creșterea capacității promovează automat din lista de așteptare', asy
   assert.equal((await Enrollment.findByPk(ec.body.id)).status, 'ACTIVE');
 });
 
-// ---- Invariantele protejate DIRECT în baza de date (chiar dacă am ocoli codul) ----
+// invariante verificate direct in baza de date
 
 test('baza de date refuză enrolledCount > capacity (trigger)', async () => {
   const course = await makeCourse({ capacity: 1 });
@@ -146,6 +167,6 @@ test('baza de date refuză două înscrieri deschise pentru același student și
     Enrollment.create({ studentId: s.user.id, courseId: course.id, status: 'WAITLISTED' }),
     (err) => err.name === 'SequelizeUniqueConstraintError'
   );
-  // dar o înscriere ANULATĂ în plus este permisă (istoric)
+  // o inscriere anulata in plus e permisa
   await Enrollment.create({ studentId: s.user.id, courseId: course.id, status: 'CANCELLED' });
 });

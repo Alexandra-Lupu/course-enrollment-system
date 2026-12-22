@@ -1,10 +1,8 @@
-// Integrare cu un serviciu extern de email (în proiect folosim un simulator local).
-// Contract: POST {EMAIL_SERVICE_URL}/send  body: { to, subject, text }  ->  200 { id }
-// Dacă serviciul nu răspunde în 2 secunde sau dă eroare, înscrierea NU se strică:
-// doar scriem în consolă că notificarea nu a plecat.
+// trimite email prin serviciul extern (simulator local)
+// la eroare sau timeout doar scriem in consola
 export async function sendEmail(to, subject, text) {
   const url = process.env.EMAIL_SERVICE_URL;
-  if (!url) return false; // serviciul nu e configurat (ex. în teste)
+  if (!url) return false;
   try {
     const res = await fetch(`${url}/send`, {
       method: 'POST',

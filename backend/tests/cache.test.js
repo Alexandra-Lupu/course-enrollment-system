@@ -1,4 +1,3 @@
-// Teste pentru cache-ul listei de cursuri (optimizarea SCL)
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';

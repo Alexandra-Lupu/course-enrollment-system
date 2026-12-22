@@ -1,5 +1,5 @@
-// Date de test: 1 admin, 10.000 studenți fictivi, 60 de cursuri.
-// Rulare: npm run seed   (ȘTERGE baza existentă și o recreează)
+// date de test: 1 admin, 10.000 studenti, 61 cursuri
+// recreeaza baza de la zero
 import bcrypt from 'bcryptjs';
 import { initDb, sequelize } from '../src/db.js';
 import { User, Course } from '../src/models.js';
@@ -9,7 +9,7 @@ const COURSES = 60;
 
 await initDb({ reset: true });
 
-// aceeași parolă pentru toți (hash calculat o singură dată, ca seed-ul să fie rapid)
+// aceeasi parola pentru toti, hash calculat o singura data
 const hash = await bcrypt.hash('parola123', 10);
 
 await User.create({ name: 'Administrator', email: 'admin@test.ro', passwordHash: hash, role: 'ADMIN' });
@@ -33,12 +33,12 @@ for (let i = 1; i <= COURSES; i++) {
     description: `Curs opțional numărul ${i}`,
     teacher: teachers[i % teachers.length],
     capacity: 20 + (i % 5) * 10,
-    // primele 50 sunt deschise acum; ultimele 10 au perioada viitoare
+    // primele 50 deschise, ultimele 10 in viitor
     enrollStart: new Date(i <= 50 ? now - day : now + 10 * day),
     enrollEnd: new Date(i <= 50 ? now + 30 * day : now + 40 * day)
   });
 }
-// un curs special cu 1 loc, folosit în demonstrația de concurență
+// curs cu un singur loc pentru testul de concurenta
 courses.push({ title: 'Curs cu un singur loc', description: 'Pentru testul CON', teacher: 'Popescu Ion',
   capacity: 1, enrollStart: new Date(now - day), enrollEnd: new Date(now + 30 * day) });
 await Course.bulkCreate(courses);

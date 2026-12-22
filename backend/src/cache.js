@@ -1,7 +1,6 @@
-// Cache în memorie pentru lista de cursuri (optimizarea măsurată pentru pachetul SCL).
-// Aceeași căutare făcută de mulți studenți în aceeași secundă -> o singură interogare în baza de date.
-// Se golește la orice înscriere/anulare/modificare, ca locurile afișate să fie corecte.
-// Pornire: COURSE_CACHE_TTL_MS=2000 în .env  (0 sau lipsă = cache oprit, pentru măsurarea "înainte")
+// cache pentru lista de cursuri (optimizarea SCL)
+// se goleste la orice inscriere, anulare sau modificare
+// COURSE_CACHE_TTL_MS din .env, 0 = oprit
 const store = new Map();
 
 const ttl = () => Number(process.env.COURSE_CACHE_TTL_MS || 0);

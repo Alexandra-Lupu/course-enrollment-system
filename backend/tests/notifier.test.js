@@ -1,4 +1,3 @@
-// Teste pentru integrarea cu serviciul extern de email: succes, eroare, timeout, neconfigurat
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -9,7 +8,7 @@ let mode = 'ok';
 const received = [];
 
 before(async () => {
-  // mini-serviciu extern fals, controlat din test
+  // serviciu fals pentru test
   server = http.createServer((req, res) => {
     let body = '';
     req.on('data', (c) => (body += c));

@@ -1,5 +1,4 @@
-// Pachetul CON: 20 de cereri SIMULTANE pentru ultimul loc.
-// Verificăm atât răspunsurile HTTP, cât și starea finală din baza de date.
+// pachetul CON: cereri simultane pentru ultimul loc
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
@@ -13,17 +12,16 @@ test('CON: 20 studenți, 1 loc -> exact 1 ACTIVE, 19 pe lista de așteptare, fă
   const students = [];
   for (let i = 0; i < 20; i++) students.push(await makeUser());
 
-  // toate cererile pornesc în același timp
   const responses = await Promise.all(
     students.map((s) => request(app).post(`/api/courses/${course.id}/enroll`).set(s.auth))
   );
 
-  // 1. răspunsurile
+  // raspunsurile
   assert.ok(responses.every((r) => r.status === 201), 'toate cererile trebuie să reușească (loc sau așteptare)');
   assert.equal(responses.filter((r) => r.body.status === 'ACTIVE').length, 1);
   assert.equal(responses.filter((r) => r.body.status === 'WAITLISTED').length, 19);
 
-  // 2. starea din baza de date
+  // starea din baza de date
   const active = await Enrollment.count({ where: { courseId: course.id, status: 'ACTIVE' } });
   const fresh = await Course.findByPk(course.id);
   assert.equal(active, 1);

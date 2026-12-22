@@ -1,5 +1,4 @@
-// Server pentru testul end-to-end: bază de date nouă, mică (50 studenți), mod producție, port 3100.
-// Îl pornește automat Playwright (vezi frontend/playwright.config.js).
+// server pentru testele e2e (baza mica, port 3100)
 import { execSync } from 'node:child_process';
 
 process.env.DB_FILE = './e2e.sqlite';
