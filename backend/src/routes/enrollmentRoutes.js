@@ -1,13 +1,12 @@
-// Rute pentru înscrierile studentului logat
 import { Router } from 'express';
 import { Course, Enrollment } from '../models.js';
 import { requireAuth } from '../auth.js';
-import { cancel } from '../enrollmentService.js';
+import { cancel, waitlistPosition } from '../enrollmentService.js';
 
 const router = Router();
 router.use(requireAuth);
 
-// GET /api/enrollments/me -> înscrierile mele (cu datele cursului)
+// inscrierile mele + pozitia pe lista de asteptare
 router.get('/me', async (req, res, next) => {
   try {
     const list = await Enrollment.findAll({
@@ -15,11 +14,15 @@ router.get('/me', async (req, res, next) => {
       include: { model: Course, attributes: ['id', 'title', 'teacher', 'enrollStart', 'enrollEnd'] },
       order: [['createdAt', 'DESC']]
     });
-    res.json(list);
+    const result = [];
+    for (const e of list) {
+      const position = e.status === 'WAITLISTED' ? await waitlistPosition(e) : null;
+      result.push({ ...e.toJSON(), waitlistPosition: position });
+    }
+    res.json(result);
   } catch (err) { next(err); }
 });
 
-// POST /api/enrollments/:id/cancel -> studentul (doar pe ale lui) sau adminul
 router.post('/:id/cancel', async (req, res, next) => {
   try {
     const enrollment = await cancel(req.user, parseInt(req.params.id) || 0);

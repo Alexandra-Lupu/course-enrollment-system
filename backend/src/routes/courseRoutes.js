@@ -1,4 +1,3 @@
-// Rute pentru cursuri: listare (filtrare, ordonare, paginare), detalii, înscriere
 import { Router } from 'express';
 import { Op } from 'sequelize';
 import { Course } from '../models.js';
@@ -8,11 +7,11 @@ import { enroll } from '../enrollmentService.js';
 import { getCached, setCached } from '../cache.js';
 
 const router = Router();
-router.use(requireAuth); // toate rutele de aici cer login
+router.use(requireAuth);
 
 const SORT_FIELDS = ['title', 'teacher', 'capacity', 'enrollEnd', 'createdAt'];
 
-// GET /api/courses?search=web&sort=title&order=asc&page=1&limit=10&available=true
+// ?search=&sort=&order=&page=&limit=&available=
 router.get('/', async (req, res, next) => {
   try {
     const page = Math.max(1, parseInt(req.query.page) || 1);
@@ -22,7 +21,6 @@ router.get('/', async (req, res, next) => {
 
     const where = {};
     if (req.query.search) {
-      // Sequelize trimite valoarea ca parametru, nu o lipește în SQL (protecție la SQL injection)
       where[Op.or] = [
         { title: { [Op.like]: `%${req.query.search}%` } },
         { teacher: { [Op.like]: `%${req.query.search}%` } }
@@ -53,7 +51,6 @@ router.get('/:id', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// POST /api/courses/:id/enroll  -> doar studenții se pot înscrie
 router.post('/:id/enroll', requireRole('STUDENT'), async (req, res, next) => {
   try {
     const courseId = parseInt(req.params.id);

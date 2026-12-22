@@ -1,4 +1,3 @@
-// Aplicația Express: middleware-uri + rute
 import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
@@ -10,7 +9,7 @@ import { errorHandler } from './errors.js';
 
 export function createApp() {
   const app = express();
-  // CORS: acceptăm cereri doar de la adresa interfeței (React)
+  // cors doar pentru frontend
   app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
   app.use(express.json({ limit: '100kb' }));
 
@@ -20,8 +19,8 @@ export function createApp() {
   app.use('/api/enrollments', enrollmentRoutes);
   app.use('/api/admin', adminRoutes);
 
-  // În modul producție, serverul trimite și interfața React compilată (frontend/dist).
-  // Trebuie înregistrată înaintea rutei 404.
+  // in productie serverul trimite si frontend/dist
+  // trebuie pus inainte de 404
   if (process.env.NODE_ENV === 'production') {
     const dist = path.resolve('../frontend/dist');
     app.use(express.static(dist));

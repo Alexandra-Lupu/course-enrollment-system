@@ -1,13 +1,11 @@
-// Conexiunea la baza de date (SQLite prin Sequelize)
 import { Sequelize } from 'sequelize';
 import sqlite3 from 'sqlite3';
 import dotenv from 'dotenv';
 
 dotenv.config({ quiet: true });
 
-// Sequelize deschide o conexiune SQLite separată pentru FIECARE tranzacție.
-// Implicit, dacă baza e ocupată de altă tranzacție, SQLite dă imediat eroarea SQLITE_BUSY.
-// Aici fiecare conexiune nouă este configurată să aștepte până la 5 secunde, în loc să dea eroare.
+// fiecare tranzactie are conexiunea ei; daca baza e ocupata,
+// conexiunea asteapta pana la 5s in loc sa dea SQLITE_BUSY
 class WaitingDatabase extends sqlite3.Database {
   constructor(file, mode, callback) {
     super(file, mode, (err) => {
@@ -24,17 +22,14 @@ export const sequelize = new Sequelize({
   logging: false
 });
 
-// Pornește baza de date: setări SQLite + creare tabele + reguli în baza de date
 export async function initDb({ reset = false } = {}) {
-  // WAL = mai multe citiri în paralel cu o scriere; busy_timeout = așteaptă în loc să dea eroare
   await sequelize.query('PRAGMA journal_mode = WAL;');
   await sequelize.query('PRAGMA busy_timeout = 5000;');
   await sequelize.query('PRAGMA foreign_keys = ON;');
 
   await sequelize.sync({ force: reset });
 
-  // INVARIANTĂ protejată de baza de date: locurile ocupate nu pot depăși capacitatea.
-  // Chiar dacă un bug din cod ar încerca, baza de date refuză modificarea.
+  // trigger: enrolledCount nu poate depasi capacity
   await sequelize.query(`
     CREATE TRIGGER IF NOT EXISTS courses_capacity_check
     BEFORE UPDATE ON Courses

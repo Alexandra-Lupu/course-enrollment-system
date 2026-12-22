@@ -1,4 +1,3 @@
-// Validări simple pentru datele primite de la client
 import { AppError } from './errors.js';
 
 export function requireString(value, field, { min = 1, max = 200 } = {}) {
@@ -32,7 +31,7 @@ export function requireDate(value, field) {
   return d;
 }
 
-// Validează datele unui curs (la creare toate sunt obligatorii, la modificare doar cele trimise)
+// partial = true la modificare (doar campurile trimise)
 export function validateCourse(body, { partial = false } = {}) {
   const data = {};
   const has = (k) => body[k] !== undefined;

@@ -1,4 +1,3 @@
-// Teste de INTEGRARE: cursuri, filtrare/ordonare/paginare, drepturi admin
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
@@ -12,12 +11,12 @@ before(async () => {
   await resetDb();
   admin = await makeUser('ADMIN');
   student = await makeUser('STUDENT');
-  // 12 cursuri pentru paginare; 3 dintre ele de la "Ionescu"
+  // 12 cursuri, 3 de la Ionescu
   for (let i = 1; i <= 12; i++) {
     const c = await makeCourse({ title: `Curs ${String(i).padStart(2, '0')}`, capacity: i });
     if (i <= 3) await c.update({ teacher: 'Ionescu' });
   }
-  await Course.update({ enrolledCount: 1 }, { where: { capacity: 1 } }); // cursul 01 e plin
+  await Course.update({ enrolledCount: 1 }, { where: { capacity: 1 } });
 });
 after(closeDb);
 

@@ -1,4 +1,3 @@
-// Pornirea serverului
 import { initDb } from './db.js';
 import { createApp } from './app.js';
 import './models.js';

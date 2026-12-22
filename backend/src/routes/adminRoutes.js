@@ -1,4 +1,3 @@
-// Rute doar pentru administratori: gestionare cursuri, capacități, perioade, rapoarte
 import { Router } from 'express';
 import { Course, Enrollment, User } from '../models.js';
 import { AppError } from '../errors.js';
@@ -9,24 +8,22 @@ import { sequelize } from '../db.js';
 import { clearCache } from '../cache.js';
 
 const router = Router();
-router.use(requireAuth, requireRole('ADMIN')); // verificare pe server pentru TOATE rutele de aici
+router.use(requireAuth, requireRole('ADMIN')); // doar admin
 
 function checkPeriod(start, end) {
   if (start >= end) throw new AppError(400, 'VALIDATION', 'Data de început trebuie să fie înainte de data de sfârșit');
 }
 
-// Creare curs
 router.post('/courses', async (req, res, next) => {
   try {
     const data = validateCourse(req.body);
     checkPeriod(data.enrollStart, data.enrollEnd);
     const course = await Course.create(data);
-    clearCache(); // lista de cursuri s-a schimbat
+    clearCache();
     res.status(201).json(course);
   } catch (err) { next(err); }
 });
 
-// Modificare curs (titlu, profesor, descriere, perioadă, capacitate)
 router.put('/courses/:id', async (req, res, next) => {
   try {
     const course = await Course.findByPk(req.params.id);
@@ -35,13 +32,12 @@ router.put('/courses/:id', async (req, res, next) => {
     checkPeriod(data.enrollStart || course.enrollStart, data.enrollEnd || course.enrollEnd);
     await course.update(data);
     clearCache();
-    // capacitatea are reguli proprii (nu sub nr. de înscriși + promovare din așteptare)
+    // capacitatea are reguli separate
     const result = capacity !== undefined ? await changeCapacity(course.id, capacity) : course;
     res.json(result);
   } catch (err) { next(err); }
 });
 
-// Lista înscrierilor la un curs (cu numele studenților)
 router.get('/courses/:id/enrollments', async (req, res, next) => {
   try {
     const list = await Enrollment.findAll({
@@ -53,7 +49,7 @@ router.get('/courses/:id/enrollments', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// Raport: pentru fiecare curs - capacitate, înscriși activi, câți așteaptă, grad de ocupare
+// raport de ocupare pe cursuri
 async function getReport() {
   const [rows] = await sequelize.query(`
     SELECT c.id, c.title, c.capacity, c.enrolledCount AS active,
@@ -70,13 +66,13 @@ router.get('/reports', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// Valoare pentru o celulă CSV: între ghilimele dacă are virgulă, ghilimele sau rând nou
+// pune valoarea intre ghilimele daca e nevoie
 export function csvValue(value) {
   const text = String(value ?? '');
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
-// Același raport, descărcat ca fișier CSV (se deschide în Excel)
+// acelasi raport, ca fisier csv
 router.get('/reports.csv', async (req, res, next) => {
   try {
     const rows = await getReport();

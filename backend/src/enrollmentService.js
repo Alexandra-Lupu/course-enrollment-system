@@ -1,4 +1,3 @@
-// Regulile de business pentru înscrieri
 import { Op, Transaction } from 'sequelize';
 import { sequelize } from './db.js';
 import { Course, Enrollment, User } from './models.js';
@@ -6,38 +5,33 @@ import { AppError } from './errors.js';
 import { sendEmail } from './notifier.js';
 import { clearCache } from './cache.js';
 
-// Mașina de stări a unei înscrieri: din ce stare în ce stare se poate trece
+// tranzitiile permise intre stari
 export const TRANSITIONS = {
-  WAITLISTED: ['ACTIVE', 'CANCELLED'], // promovat când se eliberează un loc / anulat de student
-  ACTIVE: ['CANCELLED'],               // anulat de student sau de admin
-  CANCELLED: []                        // stare finală
+  WAITLISTED: ['ACTIVE', 'CANCELLED'],
+  ACTIVE: ['CANCELLED'],
+  CANCELLED: [] // stare finala
 };
 
 export function canTransition(from, to) {
   return (TRANSITIONS[from] || []).includes(to);
 }
 
-// Regula: operațiile se fac doar în perioada de înscriere a cursului
 export function isWindowOpen(course, now = new Date()) {
   return now >= new Date(course.enrollStart) && now <= new Date(course.enrollEnd);
 }
 
-// Tranzacțiile de scriere rulează PE RÂND (o coadă simplă de promisiuni).
-// De ce: SQLite acceptă oricum un singur "scriitor" o dată. Fără coadă, 20 de cereri simultane
-// așteaptă toate lacătul și blochează firele interne ale Node (threadpool) -> erori SQLITE_BUSY.
-// IMMEDIATE = tranzacția ia lacătul de scriere de la început (nu la mijloc).
-// Garanția finală rămâne în baza de date: UPDATE condiționat + trigger + index unic.
+// tranzactiile de scriere ruleaza pe rand (sqlite are un singur writer;
+// fara coada, 20 de cereri simultane dau SQLITE_BUSY)
 let queue = Promise.resolve();
 function tx(fn) {
   const run = queue
     .then(() => sequelize.transaction({ type: Transaction.TYPES.IMMEDIATE }, fn))
-    .then((result) => { clearCache(); return result; }); // locurile s-au schimbat -> golim cache-ul listei
-  queue = run.catch(() => {}); // o eroare nu oprește coada
+    .then((result) => { clearCache(); return result; });
+  queue = run.catch(() => {});
   return run;
 }
 
-// Ocupă un loc DOAR dacă mai există locuri: o singură comandă SQL, atomică.
-// UPDATE Courses SET enrolledCount = enrolledCount + 1 WHERE id = ? AND enrolledCount < capacity
+// ocupa un loc doar daca mai sunt locuri (un singur UPDATE)
 async function takeSeat(courseId, transaction) {
   const [changed] = await Course.update(
     { enrolledCount: sequelize.literal('enrolledCount + 1') },
@@ -53,7 +47,7 @@ async function freeSeat(courseId, transaction) {
   );
 }
 
-// Student se înscrie la un curs. Primește loc (ACTIVE) sau intră pe lista de așteptare (WAITLISTED).
+// ACTIVE daca e loc, altfel WAITLISTED
 export async function enroll(studentId, courseId) {
   return tx(async (transaction) => {
     const course = await Course.findByPk(courseId, { transaction });
@@ -73,9 +67,7 @@ export async function enroll(studentId, courseId) {
   });
 }
 
-// Anulează o înscriere. Studentul își poate anula doar înscrierile lui, în perioada de înscriere.
-// Adminul poate anula orice înscriere, oricând.
-// Dacă se eliberează un loc, primul de pe lista de așteptare este promovat automat.
+// studentul anuleaza doar ale lui, in perioada de inscriere; adminul oricand
 export async function cancel(user, enrollmentId) {
   let promoted = null;
   const result = await tx(async (transaction) => {
@@ -83,7 +75,7 @@ export async function cancel(user, enrollmentId) {
     if (!enrollment) throw new AppError(404, 'NOT_FOUND', 'Înscrierea nu există');
 
     const isAdmin = user.role === 'ADMIN';
-    // autorizare pe obiect: un student nu poate atinge înscrierea altui student
+    // nu poate anula inscrierea altcuiva
     if (!isAdmin && enrollment.studentId !== user.id) {
       throw new AppError(403, 'FORBIDDEN', 'Nu poți anula înscrierea altui student');
     }
@@ -105,7 +97,7 @@ export async function cancel(user, enrollmentId) {
     return enrollment;
   });
 
-  // notificarea se trimite DUPĂ ce tranzacția s-a salvat; dacă serviciul extern cade, nu contează
+  // emailul se trimite dupa commit
   if (promoted) {
     const student = await User.findByPk(promoted.studentId);
     await sendEmail(student.email, 'Ai primit un loc!', `Ai fost mutat de pe lista de așteptare la cursul #${promoted.courseId}.`);
@@ -113,7 +105,7 @@ export async function cancel(user, enrollmentId) {
   return result;
 }
 
-// Primul venit pe lista de așteptare primește locul liber
+// primul din lista de asteptare primeste locul
 async function promoteFromWaitlist(courseId, transaction) {
   const next = await Enrollment.findOne({
     where: { courseId, status: 'WAITLISTED' },
@@ -127,8 +119,22 @@ async function promoteFromWaitlist(courseId, transaction) {
   return next;
 }
 
-// Adminul schimbă capacitatea. Regulă: nu poate coborî sub numărul de înscrieri active.
-// Dacă o crește, promovează automat studenți de pe lista de așteptare.
+// pozitia pe lista de asteptare, in ordinea promovarii (createdAt, id)
+export async function waitlistPosition(enrollment) {
+  const before = await Enrollment.count({
+    where: {
+      courseId: enrollment.courseId,
+      status: 'WAITLISTED',
+      [Op.or]: [
+        { createdAt: { [Op.lt]: enrollment.createdAt } },
+        { createdAt: enrollment.createdAt, id: { [Op.lt]: enrollment.id } }
+      ]
+    }
+  });
+  return before + 1;
+}
+
+// capacitatea nu scade sub nr. de inscrisi; daca creste, se promoveaza din asteptare
 export async function changeCapacity(courseId, capacity) {
   return tx(async (transaction) => {
     const course = await Course.findByPk(courseId, { transaction });
@@ -138,7 +144,7 @@ export async function changeCapacity(courseId, capacity) {
     }
     course.capacity = capacity;
     await course.save({ transaction });
-    while (await promoteFromWaitlist(courseId, transaction)) { /* promovăm cât timp sunt locuri */ }
+    while (await promoteFromWaitlist(courseId, transaction)) { /* cat timp sunt locuri */ }
     return course.reload({ transaction });
   });
 }

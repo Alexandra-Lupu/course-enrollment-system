@@ -1,4 +1,3 @@
-// Autentificare (cine ești) și autorizare (ce ai voie) pe server
 import jwt from 'jsonwebtoken';
 import { AppError } from './errors.js';
 
@@ -9,11 +8,11 @@ const SECRET = () => {
 };
 
 export function createToken(user) {
-  // în token punem doar id-ul și rolul, nu parola sau alte date sensibile
+  // in token doar id si rol
   return jwt.sign({ id: user.id, role: user.role }, SECRET(), { expiresIn: '8h' });
 }
 
-// Verifică tokenul din antetul "Authorization: Bearer <token>"
+// verifica tokenul din header-ul Authorization
 export function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
@@ -26,7 +25,7 @@ export function requireAuth(req, res, next) {
   }
 }
 
-// Permite accesul doar anumitor roluri, de ex. requireRole('ADMIN')
+// ex: requireRole('ADMIN')
 export function requireRole(...roles) {
   return (req, res, next) => {
     if (!roles.includes(req.user.role)) {
