@@ -58,6 +58,22 @@ test('detalii curs și curs inexistent', async () => {
   assert.equal((await request(app).get('/api/courses/99999').set(student.auth)).status, 404);
 });
 
+test('detalii curs: nr. in asteptare si inscrierea mea', async () => {
+  const course = await makeCourse({ capacity: 1, title: 'Detalii' });
+  const other = await makeUser();
+  await request(app).post(`/api/courses/${course.id}/enroll`).set(other.auth);
+
+  const before = await request(app).get(`/api/courses/${course.id}`).set(student.auth);
+  assert.equal(before.body.waitlisted, 0);
+  assert.equal(before.body.myEnrollment, null);
+
+  await request(app).post(`/api/courses/${course.id}/enroll`).set(student.auth);
+  const after = await request(app).get(`/api/courses/${course.id}`).set(student.auth);
+  assert.equal(after.body.waitlisted, 1);
+  assert.equal(after.body.myEnrollment.status, 'WAITLISTED');
+  assert.equal(after.body.myEnrollment.waitlistPosition, 1);
+});
+
 test('listarea cere autentificare', async () => {
   assert.equal((await request(app).get('/api/courses')).status, 401);
 });

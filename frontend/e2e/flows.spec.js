@@ -61,3 +61,16 @@ test('admin: vede raportul și adaugă un curs; studentul nu vede pagina de admi
   await page.goto('/admin');
   await expect(page).toHaveURL(/\/courses/);
 });
+
+test('student: deschide pagina de detalii a unui curs', async ({ page }) => {
+  await login(page, 'student4@test.ro');
+  await page.getByPlaceholder('Caută după titlu sau profesor').fill('Baze de date 1');
+  await page.getByRole('button', { name: 'Caută' }).click();
+  await page.getByRole('link', { name: 'Baze de date 1' }).click();
+  await expect(page).toHaveURL(/\/courses\/\d+/);
+  await expect(page.getByRole('heading', { name: 'Baze de date 1' })).toBeVisible();
+  await expect(page.getByText('Nu ești înscris')).toBeVisible();
+  await page.getByRole('button', { name: 'Înscrie-te' }).click();
+  await expect(page.locator('.badge.ACTIVE')).toBeVisible();
+});
+

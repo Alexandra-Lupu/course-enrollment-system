@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, NavLink, useNavigate } from 'react-router-dom'
 import LoginPage from './pages/LoginPage.jsx';
 import CoursesPage from './pages/CoursesPage.jsx';
 import MyEnrollmentsPage from './pages/MyEnrollmentsPage.jsx';
+import CourseDetailsPage from './pages/CourseDetailsPage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 
 export default function App() {
@@ -57,6 +58,7 @@ export default function App() {
           ) : (
             <>
               <Route path="/courses" element={<CoursesPage />} />
+              <Route path="/courses/:id" element={<CourseDetailsPage />} />
               <Route path="/my" element={<MyEnrollmentsPage />} />
             </>
           )}

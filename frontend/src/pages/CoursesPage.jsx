@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api, formatDate, STATUS_TEXT } from '../api.js';
 
 export default function CoursesPage() {
@@ -83,7 +84,7 @@ export default function CoursesPage() {
               const full = c.enrolledCount >= c.capacity;
               return (
                 <article className="card" key={c.id} data-testid="course">
-                  <h3>{c.title}</h3>
+                  <h3><Link to={`/courses/${c.id}`}>{c.title}</Link></h3>
                   <p className="muted">{c.teacher}</p>
                   <p>Locuri: {c.enrolledCount} / {c.capacity}</p>
                   <p className="muted">Înscrieri: {formatDate(c.enrollStart)} - {formatDate(c.enrollEnd)}</p>
