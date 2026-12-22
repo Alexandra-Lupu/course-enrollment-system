@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { Op } from 'sequelize';
-import { Course } from '../models.js';
+import { Course, Enrollment } from '../models.js';
 import { AppError } from '../errors.js';
 import { requireAuth, requireRole } from '../auth.js';
-import { enroll } from '../enrollmentService.js';
+import { enroll, waitlistPosition } from '../enrollmentService.js';
 import { getCached, setCached } from '../cache.js';
 
 const router = Router();
@@ -47,7 +47,17 @@ router.get('/:id', async (req, res, next) => {
   try {
     const course = await Course.findByPk(req.params.id);
     if (!course) throw new AppError(404, 'NOT_FOUND', 'Cursul nu există');
-    res.json(course);
+
+    // cati asteapta + inscrierea studentului logat (daca are)
+    const waitlisted = await Enrollment.count({ where: { courseId: course.id, status: 'WAITLISTED' } });
+    const mine = await Enrollment.findOne({
+      where: { courseId: course.id, studentId: req.user.id, status: ['ACTIVE', 'WAITLISTED'] }
+    });
+    const myEnrollment = mine
+      ? { id: mine.id, status: mine.status, waitlistPosition: mine.status === 'WAITLISTED' ? await waitlistPosition(mine) : null }
+      : null;
+
+    res.json({ ...course.toJSON(), waitlisted, myEnrollment });
   } catch (err) { next(err); }
 });
 
