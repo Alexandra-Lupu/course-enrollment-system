@@ -3,6 +3,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import { app, resetDb, closeDb, makeUser, makeCourse, Course } from './helpers.js';
+import { csvValue } from '../src/routes/adminRoutes.js';
 
 let admin, student;
 const day = 24 * 3600 * 1000;
@@ -95,6 +96,24 @@ test('adminul modifică titlul și perioada', async () => {
   assert.equal(res.status, 200);
   assert.equal(res.body.title, 'Modificat');
   assert.equal((await request(app).put('/api/admin/courses/99999').set(admin.auth).send({ title: 'Xyz' })).status, 404);
+});
+
+test('raportul CSV: adminul îl descarcă, studentul primește 403', async () => {
+  const res = await request(app).get('/api/admin/reports.csv').set(admin.auth);
+  assert.equal(res.status, 200);
+  assert.match(res.headers['content-type'], /text\/csv/);
+  const lines = res.text.split('\n');
+  assert.equal(lines[0], 'id,title,capacity,active,waitlisted,occupancy');
+  assert.ok(lines.some((l) => l.includes('Curs 01') && l.endsWith(',100')));
+
+  assert.equal((await request(app).get('/api/admin/reports.csv').set(student.auth)).status, 403);
+});
+
+test('CSV: valorile cu virgulă sau ghilimele sunt puse între ghilimele', () => {
+  assert.equal(csvValue('Web, React'), '"Web, React"');
+  assert.equal(csvValue('Curs "nou"'), '"Curs ""nou"""');
+  assert.equal(csvValue(25), '25');
+  assert.equal(csvValue(null), '');
 });
 
 test('raportul de ocupare', async () => {

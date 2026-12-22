@@ -58,6 +58,24 @@ export default function AdminPage() {
     setEnrollments(await api(`/admin/courses/${course.id}/enrollments`));
   }
 
+  // descarcă raportul CSV (cu tokenul de login, de aceea nu e un simplu link)
+  async function downloadCsv() {
+    try {
+      const res = await fetch('/api/admin/reports.csv', {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+      });
+      if (!res.ok) throw new Error('Raportul nu a putut fi descărcat');
+      const url = URL.createObjectURL(await res.blob());
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'raport-ocupare.csv';
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   async function cancel(id) {
     await api(`/enrollments/${id}/cancel`, { method: 'POST' });
     showEnrollments(selected);
@@ -83,7 +101,10 @@ export default function AdminPage() {
         </div>
       </form>
 
-      <h2>Raport de ocupare</h2>
+      <div className="report-header">
+        <h2>Raport de ocupare</h2>
+        <button onClick={downloadCsv}>Descarcă CSV</button>
+      </div>
       {loading && <p>Se încarcă...</p>}
       <table>
         <thead>
